@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pum</title>
-<meta name="claude:search" content="Pum es una app de pads para hacer música en el celular: una grilla de 16 pads de colores con dibujos que suenan al tocarlos, con kits de batería, sonidos asquerosos, sonidos locos, campanitas y electro. Se puede grabar lo que tocás en un loop con tempo y metrónomo, y cambiar el sonido y el dibujo de cualquier pad por un audio o una foto propia. Parecida a un drum pad, beat maker o sampler.">
+<meta name="claude:search" content="Pum es una app de pads para hacer música en el celular: una grilla de 16 pads de colores con dibujos que suenan al tocarlos, con kits de batería, sonidos asquerosos con pedos de verdad, sonidos locos y de miedo, campanitas y electro. Se puede grabar lo que tocás en un loop con tempo y metrónomo, y cambiar el sonido y el dibujo de cualquier pad por un audio o una foto propia. Parecida a un drum pad, beat maker o sampler.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -224,9 +224,9 @@ const KITS=[
   ['Bajo La',.6,.8,bass(55),'🎸'],['Bajo Do',.6,.8,bass(65.41),'🎸'],['Bajo Re',.6,.8,bass(73.42),'🎸'],['Bajo Mi',.6,.8,bass(82.41),'🎸']]},
  {id:'asco',name:'Asquerosos',s:[
   ['Eructo',.9,.95,vox({dur:.9,f0:[88,66],jit:.18,fry:.7,flut:.15,skip:.05,forms:[[650,430,90,1],[1050,760,110,.7],[2450,2300,170,.25]],noise:.08,att:.05,rel:.55,drive:3}),'🥤'],
-  ['Pedo',.6,.95,pedo(.6,[95,68],260),'💨'],
-  ['Pedo largo',1.4,.95,pedo(1.4,[125,55],290,{wob:[2.5,14]}),'🍑'],
-  ['Pedo mojado',.75,.95,pedo(.75,[85,58],220,{jit:.35,crackle:14,noise:.4}),'💩'],
+  ['Pedo',2,.95,{u:'sounds/pedo1.mp3',fb:pedo(.6,[95,68],260)},'💨'],
+  ['Pedo largo',4.6,.95,{u:'sounds/pedo4.mp3',fb:pedo(1.4,[125,55],290,{wob:[2.5,14]})},'🍑'],
+  ['Pedo fuerte',2.1,.95,{u:'sounds/pedo3.mp3',fb:pedo(.75,[85,58],220,{jit:.35,crackle:14,noise:.4})},'💩'],
   ['Pedorreta',.7,.85,vox({dur:.7,f0:[150,130],jit:.12,fry:.4,flut:.2,forms:[[620,560,140,1],[1500,1400,220,.5]],direct:.5,noise:.2,att:.02,rel:.65,drive:4}),'😛'],
   ['Estornudo',.8,.9,c=>{T(c,{w:'sawtooth',f:260,f2:340,g:.3,d:.28,a:.08,lp:900,ft:'bandpass',q:3,v:.6});Z(c,{at:.34,f:2500,a:.005,d:.35})},'🤧'],
   ['Tos',.45,.85,c=>[0,.22].forEach(at=>{Z(c,{at,ft:'bandpass',f:700,q:.8,a:.005,d:.15});T(c,{at,w:'sawtooth',f:140,f2:100,d:.12,lp:600,v:.5})}),'😷'],
@@ -236,9 +236,9 @@ const KITS=[
   ['Escupida',.25,.85,c=>{Z(c,{f:2500,a:.003,d:.03,v:.8});Z(c,{at:.05,ft:'bandpass',f:1800,q:1,a:.01,d:.12});T(c,{at:.05,f:600,f2:200,d:.1,v:.3})},'💦'],
   ['Vómito',1,.9,vox({dur:1,f0:[150,95],jit:.3,fry:.6,flut:.3,forms:[[780,520,120,1],[1650,1000,160,.6],[2600,2400,200,.2]],noise:.7,crackle:6,att:.04,rel:.55,drive:3.5}),'🤮'],
   ['Eructo largo',1.4,.95,vox({dur:1.4,f0:[80,58],wob:[3,6],jit:.2,fry:.75,flut:.2,skip:.05,forms:[[720,450,90,1],[1150,780,110,.7],[2500,2300,170,.25]],noise:.1,att:.06,rel:.6,drive:3}),'🐸'],
-  ['Sopa',.45,.75,c=>{Z(c,{ft:'bandpass',f:400,f2:3000,q:10,a:.05,d:.35});T(c,{f:300,f2:1200,g:.4,d:.4,v:.3,vib:[25,80]})},'🍜'],
+  ['Pedo gigante',4.4,.95,{u:'sounds/pedo5.mp3',fb:pedo(1.4,[110,50],250)},'🦨'],
   ['Chanchito',.4,.75,c=>[0,.22].forEach(at=>T(c,{at,w:'sawtooth',f:440,f2:330,g:.15,d:.15,lp:1100,ft:'bandpass',q:3,vib:[32,40]})),'🐷'],
-  ['Pedito',.3,.85,pedo(.3,[210,290],650,{jit:.12,skipEnd:.2}),'🎈']]},
+  ['Pedito',1.3,.95,{u:'sounds/pedo2.mp3',fb:pedo(.3,[210,290],650,{jit:.12,skipEnd:.2})},'🎈']]},
  {id:'loc',name:'Locuras',s:[
   ['Boing',.55,.7,c=>T(c,{f:300,f2:120,g:.4,d:.5,vib:[14,40]}),'🦘'],
   ['Láser',.3,.5,c=>T(c,{w:'square',f:1500,f2:90,g:.25,d:.25,lp:4000}),'👾'],
@@ -254,8 +254,8 @@ const KITS=[
   ['Abeja',.45,.5,c=>T(c,{w:'sawtooth',f:95,d:.4,lp:900,vib:[30,8]}),'🐝'],
   ['Kazoo',.55,.55,c=>T(c,{w:'sawtooth',f:330,d:.5,a:.03,vib:[5.5,8],lp:1400,ft:'bandpass',q:3}),'🎺'],
   ['Pío',.25,.45,c=>{T(c,{f:2300,f2:3800,g:.07,d:.09});T(c,{at:.12,f:2300,f2:3800,g:.07,d:.09})},'🐤'],
-  ['Tin',.6,.55,c=>B(c,2093,.5),'🧚'],
-  ['Fiu',.5,.5,c=>T(c,{f:2000,f2:300,g:.45,d:.45}),'🎢']]},
+  ['Violín de miedo',3,.9,{u:'sounds/violin.mp3',fb:c=>B(c,2093,.5)},'🎻'],
+  ['Suspenso',3.3,.9,{u:'sounds/suspenso.mp3',fb:c=>T(c,{f:2000,f2:300,g:.45,d:.45})},'👻']]},
  {id:'cam',name:'Campanitas',s:['G3','A3','C4','D4','E4','G4','A4','C5','D5','E5','G5','A5','C6','D6','E6','G6'].map((n,i)=>[{C:'Do',D:'Re',E:'Mi',G:'Sol',A:'La'}[n[0]],1.5,.6,c=>B(c,NOTE[n],1.4),['🐘','🐻','🐱','🐦'][i>>2]])},
  {id:'ele',name:'Electro',s:[
   ['La',.4,.6,lead(220),'🎵'],['Do',.4,.6,lead(261.63),'🎶'],['Re',.4,.6,lead(293.66),'🎵'],['Mi',.4,.6,lead(329.63),'🎶'],
@@ -286,9 +286,10 @@ KITS.forEach(k=>P[k.id]=k.s.map(s=>({buf:null,orig:null,custom:false,start:0,end
 async function render(k){
   const sr=ac.sampleRate;
   await Promise.all(k.s.map(async(s,i)=>{
-    let b;
-    if(s[3].g){const d=s[3].g(sr);b=ac.createBuffer(1,d.length,sr);b.copyToChannel(d,0)}
-    else{const c=new OfflineAudioContext(1,Math.ceil(sr*s[1]),sr);s[3](c);b=await c.startRendering()}
+    let b,fn=s[3];
+    if(fn.u){try{const r=await fetch(fn.u);if(!r.ok)throw 0;b=await ac.decodeAudioData(await r.arrayBuffer())}catch(e){fn=fn.fb}}
+    if(!b&&fn.g){const d=fn.g(sr);b=ac.createBuffer(1,d.length,sr);b.copyToChannel(d,0)}
+    else if(!b){const c=new OfflineAudioContext(1,Math.ceil(sr*s[1]),sr);fn(c);b=await c.startRendering()}
     const ch=b.getChannelData(0);let pk=0;
     for(let j=0;j<ch.length;j++)pk=Math.max(pk,Math.abs(ch[j]));
     if(pk>0)for(let j=0;j<ch.length;j++)ch[j]*=s[2]/pk;
